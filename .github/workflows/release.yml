@@ -11,7 +11,7 @@ jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
-    timeout-minutes: 1
+    timeout-minutes: 2
 
     permissions:
       id-token: write  # Required for OIDC
@@ -29,6 +29,9 @@ jobs:
 
       - name: Install Deps
         run: npm ci
+
+      - name: Build module
+        run: npm run build:compile
 
       - name: Release
         run: npm publish --provenance --access public

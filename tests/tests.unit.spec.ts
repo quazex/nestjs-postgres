@@ -2,8 +2,8 @@ import { Faker, faker } from '@faker-js/faker'
 import { describe, expect, jest, test } from '@jest/globals'
 import { Injectable, Module, ValueProvider } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
-import { TPostgresOptions } from '../source'
-import { TPostgresOptionsFactory } from '../source/postgres.interfaces'
+import { PostgresOptions } from '../source'
+import { PostgresOptionsFactory } from '../source/postgres.interfaces'
 import { PostgresModule } from '../source/postgres.module'
 
 jest.mock('postgres', () => jest.fn().mockReturnValue({
@@ -72,8 +72,8 @@ describe('Postgres > Unit', () => {
 
   test('forRootAsync with useExisting()', async() => {
     @Injectable()
-    class PostgresConfig implements TPostgresOptionsFactory {
-      public createPostgresOptions(): TPostgresOptions {
+    class PostgresConfig implements PostgresOptionsFactory {
+      public createPostgresOptions(): PostgresOptions {
         return {
           host: faker.internet.domainName(),
           port: faker.internet.port(),

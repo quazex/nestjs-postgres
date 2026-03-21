@@ -1,18 +1,18 @@
 import { FactoryProvider, Provider, ValueProvider } from '@nestjs/common'
 import postgres, { Sql } from 'postgres'
-import { TPostgresAsyncOptions, TPostgresOptionsFactory } from './postgres.interfaces'
+import { PostgresAsyncOptions, PostgresOptionsFactory } from './postgres.interfaces'
 import { PostgresTokens } from './postgres.tokens'
-import { TPostgresOptions } from './postgres.types'
+import { PostgresOptions } from './postgres.types'
 
 export class PostgresProviders {
-  public static getOptions(options: TPostgresOptions): ValueProvider<TPostgresOptions> {
+  public static getOptions(options: PostgresOptions): ValueProvider<PostgresOptions> {
     return {
       provide: PostgresTokens.OPTIONS,
       useValue: options,
     }
   }
 
-  public static getAsyncOptions(options: TPostgresAsyncOptions): Provider<TPostgresOptions> {
+  public static getAsyncOptions(options: PostgresAsyncOptions): Provider<PostgresOptions> {
     if (options.useFactory) {
       return {
         provide: PostgresTokens.OPTIONS,
@@ -23,7 +23,7 @@ export class PostgresProviders {
     if (options.useExisting) {
       return {
         provide: PostgresTokens.OPTIONS,
-        useFactory: async(factory: TPostgresOptionsFactory): Promise<TPostgresOptions> => {
+        useFactory: async(factory: PostgresOptionsFactory): Promise<PostgresOptions> => {
           const client = await factory.createPostgresOptions()
           return client
         },
@@ -36,7 +36,7 @@ export class PostgresProviders {
   public static getClient(): FactoryProvider<Sql> {
     return {
       provide: PostgresTokens.CLIENT,
-      useFactory: (config: TPostgresOptions) => postgres(config),
+      useFactory: (config: PostgresOptions) => postgres(config),
       inject: [
         PostgresTokens.OPTIONS,
       ],

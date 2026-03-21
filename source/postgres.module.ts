@@ -1,9 +1,9 @@
 import { DynamicModule, Global, Module, OnApplicationShutdown } from '@nestjs/common'
 import { Sql } from 'postgres'
 import { InjectPostgres } from './postgres.decorators'
-import { TPostgresAsyncOptions } from './postgres.interfaces'
+import { PostgresAsyncOptions } from './postgres.interfaces'
 import { PostgresProviders } from './postgres.providers'
-import { TPostgresOptions } from './postgres.types'
+import { PostgresOptions } from './postgres.types'
 
 export class PostgresModule implements OnApplicationShutdown {
   constructor(@InjectPostgres() private readonly client: Sql) {}
@@ -12,7 +12,7 @@ export class PostgresModule implements OnApplicationShutdown {
     await this.client.end()
   }
 
-  public static forRoot(options: TPostgresOptions): DynamicModule {
+  public static forRoot(options: PostgresOptions): DynamicModule {
     const optionsProvider = PostgresProviders.getOptions(options)
     const clientProvider = PostgresProviders.getClient()
 
@@ -31,7 +31,7 @@ export class PostgresModule implements OnApplicationShutdown {
   }
 
 
-  public static forRootAsync(asyncOptions: TPostgresAsyncOptions): DynamicModule {
+  public static forRootAsync(asyncOptions: PostgresAsyncOptions): DynamicModule {
     const optionsProvider = PostgresProviders.getAsyncOptions(asyncOptions)
     const clientProvider = PostgresProviders.getClient()
 
