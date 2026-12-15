@@ -1,16 +1,27 @@
 import { Faker, faker } from '@faker-js/faker'
-import { describe, expect, jest, test } from '@jest/globals'
 import { Injectable, Module, ValueProvider } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
-import { PostgresOptions } from '../source'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { PostgresOptions, PostgresProviders, PostgresTokens } from '../source'
 import { PostgresOptionsFactory } from '../source/postgres.interfaces'
 import { PostgresModule } from '../source/postgres.module'
-
-jest.mock('postgres', () => jest.fn().mockReturnValue({
-  end: jest.fn(),
-}))
+import type { Sql } from 'postgres'
 
 describe('Postgres > Unit', () => {
+  // Клиент подменяется шпионом, а не vi.mock('postgres'): при isolate: false мок модуля протёк бы в другие файлы
+  beforeEach(() => {
+    vi.spyOn(PostgresProviders, 'getClient').mockReturnValue({
+      provide: PostgresTokens.CLIENT,
+      useFactory: () => ({
+        end: vi.fn(),
+      }) as unknown as Sql,
+    })
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   test('forRoot()', async() => {
     const tBuilder = Test.createTestingModule({
       imports: [

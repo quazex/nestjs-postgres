@@ -1,20 +1,14 @@
 import { faker } from '@faker-js/faker'
-import { afterAll, beforeAll, describe, expect, test } from '@jest/globals'
-import { TestingPostgresFactory } from './tests.factory'
-import { TTestingDocument } from './tests.types'
+import { describe, expect } from 'vitest'
+import { test, TTestingDocument } from './testing'
 
 describe('Postgres > E2E', () => {
-  const tModule = new TestingPostgresFactory()
-
-  beforeAll(tModule.init.bind(tModule))
-  afterAll(tModule.close.bind(tModule))
-
-  test('Check connection', async() => {
-    const isHealth = await tModule.service.ping()
+  test('Check connection', async({ postgres }) => {
+    const isHealth = await postgres.service.ping()
     expect(isHealth).toBe(true)
   })
 
-  test('Check write/read operations', async() => {
+  test('Check write/read operations', async({ postgres }) => {
     const document: TTestingDocument = {
       id: faker.string.uuid(),
       visits: faker.number.int({ min: 1_000, max: 10_000 }),
@@ -22,8 +16,8 @@ describe('Postgres > E2E', () => {
       updated_at: new Date().toISOString(),
     }
 
-    await tModule.service.write(document)
-    const reply = await tModule.service.read(document.id)
+    await postgres.service.write(document)
+    const reply = await postgres.service.read(document.id)
 
     expect(reply).toBeDefined()
     expect(reply?.visits).toBe(document.visits)
