@@ -1,9 +1,9 @@
 import { DynamicModule, Global, Module, OnApplicationShutdown } from '@nestjs/common'
-import { Sql } from 'postgres'
 import { InjectPostgres } from './postgres.decorators'
 import { PostgresAsyncOptions } from './postgres.interfaces'
 import { PostgresProviders } from './postgres.providers'
 import { PostgresOptions } from './postgres.types'
+import type { Sql } from 'postgres'
 
 export class PostgresModule implements OnApplicationShutdown {
   constructor(@InjectPostgres() private readonly client: Sql) {}

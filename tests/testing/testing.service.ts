@@ -1,7 +1,7 @@
 import { Injectable, OnApplicationBootstrap } from '@nestjs/common'
-import { Helper, Sql } from 'postgres'
-import { InjectPostgres } from '../source/postgres.decorators'
+import { InjectPostgres } from '../../source/postgres.decorators'
 import { TTestingDocument, TTestingCount } from './tests.types'
+import type { Helper, Sql } from 'postgres'
 
 @Injectable()
 export class TestingPostgresService implements OnApplicationBootstrap {

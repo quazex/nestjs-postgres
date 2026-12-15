@@ -1,5 +1,5 @@
 import { FactoryProvider, Provider, ValueProvider } from '@nestjs/common'
-import postgres, { Sql } from 'postgres'
+import postgres, { type Sql } from 'postgres'
 import { PostgresAsyncOptions, PostgresOptionsFactory } from './postgres.interfaces'
 import { PostgresTokens } from './postgres.tokens'
 import { PostgresOptions } from './postgres.types'
