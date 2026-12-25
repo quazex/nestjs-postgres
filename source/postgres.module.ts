@@ -1,4 +1,4 @@
-import { DynamicModule, Global, Module, OnApplicationShutdown } from '@nestjs/common'
+import { DynamicModule, OnApplicationShutdown } from '@nestjs/common'
 import { InjectPostgres } from './postgres.decorators'
 import { PostgresAsyncOptions } from './postgres.interfaces'
 import { PostgresProviders } from './postgres.providers'
