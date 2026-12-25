@@ -1,7 +1,7 @@
 import { Faker, faker } from '@faker-js/faker'
 import { Injectable, Module, ValueProvider } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi, type Mock } from 'vitest'
 import { PostgresOptions, PostgresProviders, PostgresTokens } from '../source'
 import { PostgresOptionsFactory } from '../source/postgres.interfaces'
 import { PostgresModule } from '../source/postgres.module'
@@ -115,5 +115,25 @@ describe('Postgres > Unit', () => {
     expect(oModule).toBeInstanceOf(PostgresModule)
 
     await tFixture.close()
+  })
+
+  test('Closes client after HTTP server on shutdown', async() => {
+    const tBuilder = Test.createTestingModule({
+      imports: [
+        PostgresModule.forRoot({
+          host: faker.internet.domainName(),
+        }),
+      ],
+    })
+    const tFixture = await tBuilder.compile()
+
+    // В dispose() Nest останавливает HTTP сервер и микросервисы
+    const dispose = vi.spyOn(tFixture as unknown as { dispose: () => Promise<void> }, 'dispose')
+    const client = tFixture.get<{ end: Mock }>(PostgresTokens.CLIENT)
+
+    await tFixture.close()
+
+    expect(client.end).toHaveBeenCalledOnce()
+    expect(client.end).toHaveBeenCalledAfter(dispose)
   })
 })
